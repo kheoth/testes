@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site em Tela Cheia</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Evita rolagem enquanto a div inicial estiver ativa */
+        }
+
+        /* Div que ocupa toda a tela (Overlay) */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* Botão Central */
+        .entrar-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #ff4757;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .entrar-btn:hover {
+            background-color: #ff6b81;
+            transform: scale(1.05);
+        }
+
+        .entrar-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Conteúdo do Site (escondido ou travado inicialmente) */
+        #site-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #site-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Classe para esconder a div com suavidade */
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Div que ocupa toda a tela inicialmente -->
+    <div id="intro-overlay">
+        <button class="entrar-btn" id="btn-entrar">Entrar no Site</button>
+    </div>
+
+    <!-- Conteúdo principal do site -->
+    <main id="site-content">
+        <h1>Bem-vindo ao Site!</h1>
+        <p>Você agora está navegando no modo tela cheia.</p>
+    </main>
+
+    <script>
+        const btnEntrar = document.getElementById('btn-entrar');
+        const overlay = document.getElementById('intro-overlay');
+        const docEl = document.documentElement; // Alvo do fullscreen (o site todo)
+
+        btnEntrar.addEventListener('click', () => {
+            // 1. Ativa o modo Tela Cheia (suporta vários navegadores e mobile)
+            if (docEl.requestFullscreen) {
+                docEl.requestFullscreen();
+            } else if (docEl.mozRequestFullScreen) { /* Firefox */
+                docEl.mozRequestFullScreen();
+            } else if (docEl.webkitRequestFullscreen) { /* Chrome, Safari e Opera */
+                docEl.webkitRequestFullscreen();
+            } else if (docEl.msRequestFullscreen) { /* IE/Edge */
+                docEl.msRequestFullscreen();
+            }
+
+            // 2. Esconde a div de introdução
+            overlay.classList.add('hidden');
+
+            // 3. Permite a rolagem do site após entrar (caso seu site seja longo)
+            document.body.style.overflow = 'auto';
+            document.html.style.overflow = 'auto';
+        });
+    </script>
+
+</body>
+</html>
